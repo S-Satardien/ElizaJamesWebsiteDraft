@@ -1,0 +1,11 @@
+# Exclude multi-GB raw footage, scratch build caches, and print PDFs from Vercel uploads
+Videos/
+scratch/
+backups/
+wordpress-theme/
+banner_v2/
+.codegraph/
+node_modules/
+*.pdf
+*.zip
+*.bas

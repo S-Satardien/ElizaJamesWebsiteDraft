@@ -5,3 +5,8 @@ node_modules/
 backups/
 .codegraph/
 scratch/
+Videos/
+banner_v2/
+*.pdf
+*.zip
+*.bas

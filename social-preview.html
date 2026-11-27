@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliza James · 2027 Campaign Review &amp; Approval Hub (All 52 Weeks)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-alt: #F3ECE1;
+      --card: #FFFFFF;
+      --border: #DFD6C7;
+      --ink: #1C1512;
+      --ink-soft: #4F4038;
+      --ink-muted: #7B6A5F;
+      --dusk: #18120F;
+      --copper: #C26330;
+      --copper-text: #964719;
+      --gold: #C99B36;
+      --gold-light: #E5BF65;
+      --sage: #3D6B4A;
+      --sage-soft: #E5F1E8;
+      --amber: #B26A14;
+      --amber-soft: #FBF0DF;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: radial-gradient(circle at 82% 20%, rgba(194, 99, 48, 0.28), transparent 48%),
+                  radial-gradient(circle at 18% 85%, rgba(201, 155, 54, 0.22), transparent 45%),
+                  var(--dusk);
+      color: #FAF4EB;
+      padding: 40px 24px 32px;
+      border-bottom: 3px solid var(--copper);
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.0rem, 4vw, 3.05rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      color: #D2C3B5;
+      font-size: 0.94rem;
+      max-width: 740px;
+    }
+    .sync-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(229, 191, 101, 0.35);
+      border-radius: 16px;
+      padding: 12px 16px;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+    .sync-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .sync-dot.cloud { color: #8CE0A2; }
+    .reviewer-input {
+      background: rgba(24, 18, 15, 0.72);
+      border: 1px solid rgba(229, 191, 101, 0.38);
+      border-radius: 8px;
+      color: #FAF4EB;
+      padding: 5px 10px;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      width: 140px;
+    }
+    .sync-refresh {
+      background: transparent;
+      border: 1px solid rgba(250, 244, 235, 0.3);
+      color: #FAF4EB;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sync-refresh:hover { background: rgba(255,255,255,0.12); }
+
+    .progress-bar-wrap {
+      margin: 18px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(229, 191, 101, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      color: #FAF4EB;
+      font-weight: 600;
+    }
+    .stat-pill.approved { border-color: rgba(140, 224, 162, 0.5); color: #A6F0B8; }
+    .stat-pill.edits { border-color: rgba(240, 160, 101, 0.55); color: #F9C08B; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dl-link {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(194, 99, 48, 0.22);
+      border: 1px solid rgba(240, 160, 101, 0.45);
+      color: #FAF4EB;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+    }
+    .dl-link:hover { background: var(--copper); }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+    .toolbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--copper); color: var(--copper-text); }
+    .btn.active { background: var(--dusk); color: #FAF4EB; border-color: var(--dusk); }
+    .btn.view-active { background: var(--copper); color: #FFFFFF; border-color: var(--copper); }
+
+    main { padding: 24px 24px 64px; }
+    .count-note { font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 16px; font-weight: 600; }
+
+    /* INSTAGRAM 3-COLUMN FEED GRID */
+    .ig-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(28, 21, 18, 0.06);
+    }
+    .ig-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ig-avatar { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 2px solid var(--copper); }
+    .ig-handle { font-weight: 700; font-size: 1.05rem; }
+    .ig-bio { font-size: 0.84rem; color: var(--ink-soft); }
+    .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .ig-tile {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--dusk);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.18s ease;
+    }
+    .ig-tile.st-approved { border-color: #3D6B4A; }
+    .ig-tile.st-needs_edits { border-color: #D97724; }
+    .ig-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .ig-tile:hover img { transform: scale(1.03); }
+    .ig-badge {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(24, 18, 15, 0.82); color: var(--gold-light);
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .ig-type {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(194, 99, 48, 0.90); color: #fff;
+      font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .ig-status-bar {
+      position: absolute; bottom: 8px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .st-chip {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(24, 18, 15, 0.82); color: #FAF4EB;
+    }
+    .st-chip.approved { background: #2F6840; color: #FFFFFF; }
+    .st-chip.needs_edits { background: #C25E18; color: #FFFFFF; }
+
+    /* DETAILED CARDS */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 8px 24px rgba(28, 21, 18, 0.04);
+    }
+    .card.st-approved { border-color: #77AC85; }
+    .card.st-needs_edits { border-color: #E39554; }
+    .card-media { position: relative; background: var(--dusk); aspect-ratio: 4 / 5; overflow: hidden; }
+    .card-media img, .card-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-toggle { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 6px; z-index: 4; }
+    .slide-btn {
+      background: rgba(24, 18, 15, 0.86); color: #FAF4EB;
+      border: 1px solid rgba(229, 191, 101, 0.55); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .slide-btn.on { background: var(--copper); border-color: var(--copper); }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .wk-tag { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; color: var(--copper-text); text-transform: uppercase; }
+    .kind-pill { font-size: 0.70rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--sage-soft); color: var(--sage); }
+    .kind-pill.real_talk { background: #F5E6DC; color: var(--copper-text); }
+    .kind-pill.trailer { background: #F4ECD6; color: #8A6516; }
+    .kind-pill.ambient { background: #E9ECEF; color: #34443A; }
+    .card-title { font-family: var(--serif); font-size: 1.42rem; font-weight: 700; line-height: 1.18; color: var(--ink); }
+    .card-ref { font-size: 0.76rem; color: var(--ink-muted); font-weight: 600; }
+
+    /* APPROVAL & COMMENT CONTROLS */
+    .review-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px;
+      background: var(--bg-alt);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .rev-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .rev-btn.on-approved { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .rev-btn.on-needs_edits { background: var(--copper); color: #fff; border-color: var(--copper); }
+    .rev-btn.on-pending { background: var(--dusk); color: #fff; border-color: var(--dusk); }
+
+    .caption-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .mini-link {
+      background: none; border: none; color: var(--copper-text); font-size: 0.72rem;
+      font-weight: 700; cursor: pointer; text-decoration: underline;
+    }
+    .caption-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; font-size: 0.80rem; color: var(--ink-soft);
+      max-height: 155px; overflow-y: auto; white-space: pre-wrap; line-height: 1.48;
+    }
+    .caption-editor {
+      width: 100%; min-height: 150px; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid var(--copper); font-family: var(--sans); font-size: 0.80rem;
+      color: var(--ink); line-height: 1.48; resize: vertical;
+    }
+    .comments-wrap {
+      background: #FCFBF8; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .comment-item {
+      background: #FFFFFF; border: 1px solid #EAE2D6; border-radius: 9px;
+      padding: 7px 10px; font-size: 0.77rem;
+    }
+    .comment-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.70rem; color: var(--ink-muted); margin-bottom: 3px; font-weight: 700;
+    }
+    .comment-form { display: flex; gap: 6px; }
+    .comment-input {
+      flex: 1; border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 12px; font-family: var(--sans); font-size: 0.76rem;
+    }
+    .comment-send {
+      background: var(--copper); color: #fff; border: none; border-radius: 999px;
+      padding: 7px 14px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .card-actions { margin-top: auto; display: flex; gap: 8px; padding-top: 4px; }
+    .copy-btn {
+      flex: 1; background: var(--dusk); color: #FAF4EB; border: none; border-radius: 999px;
+      padding: 9px 14px; font-family: var(--sans); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--copper); }
+    .open-btn {
+      background: var(--bg-alt); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 999px; padding: 9px 14px; font-size: 0.76rem; font-weight: 700; text-decoration: none;
+    }
+
+    /* LIGHTBOX MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 11, 9, 0.84); backdrop-filter: blur(8px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card); border-radius: 20px; max-width: 1040px; width: 100%;
+      max-height: 93vh; overflow: hidden; display: grid; grid-template-columns: 1.02fr 1fr;
+    }
+    .modal-right { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; max-height: 93vh; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      background: var(--dusk); color: #FAF4EB; border: 1px solid var(--gold-light);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.80rem; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 820px) {
+      .modal-card { grid-template-columns: 1fr; overflow-y: auto; }
+      .modal-right { max-height: none; }
+      .ig-grid { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Eliza Reconnection · 2027 Full-Year Campaign Review Hub</div>
+          <h1>All 52 Weeks · Review, Comment &amp; Approve</h1>
+          <p class="hero-sub">
+            Mobile-legible visual pairs, real Gimbal Show Reels, authentic publish-ready captions, and cross-PC cloud approval syncing via Vercel + Upstash Redis.
+          </p>
+        </div>
+        <div class="sync-panel">
+          <div class="sync-row">
+            <span class="sync-dot" id="syncBadge">● Checking cloud sync…</span>
+            <button class="sync-refresh" id="syncRefreshBtn" type="button">Refresh ↻</button>
+          </div>
+          <div class="sync-row">
+            <label for="reviewerName" style="color:#D2C3B5">Reviewing as:</label>
+            <input class="reviewer-input" id="reviewerName" type="text" maxlength="36" value="Eliza" />
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap" id="progressPills"></div>
+
+      <div class="downloads">
+        <a class="dl-link" href="canva_templates/2027_Campaign_Weeks/Eliza_2027_Q1_Visual_Posts_4x5.pptx">Canva Q1 Posts (.pptx)</a>
+        <a class="dl-link" href="canva_templates/2027_Campaign_Weeks/Eliza_2027_Q2_Visual_Posts_4x5.pptx">Canva Q2 Posts (.pptx)</a>
+        <a class="dl-link" href="canva_templates/2027_Campaign_Weeks/Eliza_2027_Q3_Visual_Posts_4x5.pptx">Canva Q3 Posts (.pptx)</a>
+        <a class="dl-link" href="canva_templates/2027_Campaign_Weeks/Eliza_2027_Q4_Visual_Posts_4x5.pptx">Canva Q4 Posts (.pptx)</a>
+        <a class="dl-link" href="canva_templates/Eliza_James_Canva_Post_Templates_4x5.pptx">4:5 Templates (.pptx)</a>
+        <a class="dl-link" href="canva_templates/Eliza_James_Canva_Video_Templates_9x16.pptx">9:16 Video Templates (.pptx)</a>
+        <a class="dl-link" href="Eliza_James_2027_Digital_Media_Campaign.xlsx">Master Excel (.xlsx)</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="toolbar-inner">
+      <div class="filter-group" id="qFilters">
+        <button class="btn active" data-q="ALL">All 52</button>
+        <button class="btn" data-q="Q1">Q1</button>
+        <button class="btn" data-q="Q2">Q2</button>
+        <button class="btn" data-q="Q3">Q3</button>
+        <button class="btn" data-q="Q4">Q4</button>
+      </div>
+      <div class="filter-group" id="kFilters">
+        <button class="btn active" data-k="ALL">All Types</button>
+        <button class="btn" data-k="visual">25 Visuals</button>
+        <button class="btn" data-k="real_talk">14 Real Talks</button>
+        <button class="btn" data-k="trailer">5 Trailers</button>
+        <button class="btn" data-k="ambient">8 Aura Loops</button>
+      </div>
+      <div class="filter-group" id="sFilters">
+        <button class="btn active" data-s="ALL">All Status</button>
+        <button class="btn" data-s="approved">Approved ✓</button>
+        <button class="btn" data-s="needs_edits">Needs Edits ✎</button>
+        <button class="btn" data-s="pending">Pending</button>
+      </div>
+      <div class="filter-group">
+        <button class="btn view-active" id="btnGridView">Instagram Grid</button>
+        <button class="btn" id="btnCardView">Detailed Review</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="count-note" id="countNote"></div>
+    <div id="contentRoot"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-card" id="modalInner"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WEEKS = [{"week": "W01", "date": "2027-01-06", "q": "Q1", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 100 & p. 69", "pillar": "Personal Sovereignty & Consensus Reality", "copy": "“A free human being cannot be controlled. You can lock them up, you can torture them, you can kill them—but you cannot control them.” — St Germain\n\nWhen you step back and look honestly at consensus reality, fear screams from almost every corner of it. And the deepest fear of all is that ordinary people will wake up and remember their own sovereignty.\n\nYou don't need to fight the noise to be free. You simply stop handing over your inner authority.\n\nWhat is one area of your life where you are reclaiming your freedom this year?\n\nComment “SOVEREIGN” for the direct link to A Most Extraordinary Journey of Self-Discovery (R450 signed SA copy with courier included, or worldwide on Amazon) — or visit elizareconnection.co.za/books/\n\n#SpiritualSovereignty #AgeOfAquarius #SaintGermain #ExtraordinaryJourney #ElizaJames #ConsciousLiving", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel · 30s", "mp4": "assets/campaign_2027/W01_Extraordinary_Journey_TalkClip_REAL.mp4", "poster": "assets/campaign_2027/W01_Extraordinary_Journey_TalkClip_REAL_Poster.png"}}, {"week": "W02", "date": "2027-01-13", "q": "Q1", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 11 & pp. 60–61", "pillar": "The 13-Chakra System Expanded (Chakras 1–7 vs. 8–12)", "copy": "Most beginner books stop at 7 chakras—and then wonder why people still feel stuck in survival mode.\n\nIn Chakra Energetics (pp. 11, 60–61), Serapis Bey explains that Chakras 1 to 7 belong to our incarnate, temporal life in separation—while Chakras 8 to 12 and the 13th I AM Presence connect us back into eternal At-One-Ment.\n\nSwipe to Slide 2 to save the simple 13-chakra blueprint.\n\nWere you only ever taught the 7-chakra model? Tell me below.\n\nComment “CHAKRA” for the link to Chakra Energetics (R450 signed SA copy with tracked courier, or global Amazon edition) — elizareconnection.co.za/books/\n\n#ChakraEnergetics #13Chakras #IAMPresence #AscendedMasters #SaintGermain #SerapisBey #SacredAnatomy", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W02_Slide1.png", "s2": "assets/campaign_2027/posts/W02_Slide2.png", "poster": "assets/campaign_2027/posts/W02_Slide1.png"}}, {"week": "W03", "date": "2027-01-20", "q": "Q1", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 183 & Book 1 DNA", "pillar": "Ascension as a Software Upgrade & Unwinding 'Junk DNA'", "copy": "Scientists used to call it “junk DNA”—yet ancient wisdom has told us for decades that nothing inside the human design is wasted.\n\nAs St Germain puts it on page 183 of A Most Extraordinary Journey of Self-Discovery: this is not a hardware upgrade you are going through. You already have all the hardware you need—you are simply learning to run a new software upgrade.\n\nSave this clip for the next time you feel like you need to be “fixed.” You are not broken; you are updating.\n\nComment “UPGRADE” for the direct book link, or visit elizareconnection.co.za/books/\n\n#SoftwareUpgrade #JunkDNA #Ascension #SaintGermain #ExtraordinaryJourney #ElizaJames", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel · 45s", "mp4": "assets/campaign_2027/W03_Software_Upgrade_DNA_TalkClip_REAL.mp4", "poster": "assets/campaign_2027/W03_Software_Upgrade_DNA_TalkClip_REAL_Poster.png"}}, {"week": "W04", "date": "2027-01-27", "q": "Q1", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · pp. 25–33, 38–42", "pillar": "Framework: Masculine vs. Feminine Alternating Chakra Spins", "copy": "True equality was never meant to turn men and women into interchangeable parts on a factory line.\n\nIn Chapter 1 of Chakra Energetics (pp. 25–42), St Germain maps the alternating masculine and feminine chakra spin circuits—and reminds us that inner wholeness comes from embracing both currents within ourselves, rather than being at war with them.\n\nSwipe to Slide 2 to see how the alternating spin circuit works.\n\nComment “POLARITY” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#MasculineAndFeminineEnergy #ChakraEnergetics #EnergyPolarity #SacredBalance #ConsciousRelationships #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W04_Slide1.png", "s2": "assets/campaign_2027/posts/W04_Slide2.png", "poster": "assets/campaign_2027/posts/W04_Slide1.png"}}, {"week": "W05", "date": "2027-02-03", "q": "Q1", "book": "Extraordinary Journey (Book 2)", "ref": "Gimbal Talk · 48:31–48:57 | Sacred Game", "pillar": "Energetic Boundaries: 'Not My Drama. Not My Circus.'", "copy": "Walking away from chaos is not weakness—it is standing calmly in your own power.\n\nWhen you refuse to take the bait and quietly say, “Not my drama, not my circus,” you keep your energy intact instead of leaking it into someone else's storm.\n\nSend this to a friend who needed permission to put down somebody else's drama today.\n\nComment “CIRCUS” for the direct link to my books, or visit elizareconnection.co.za/books/\n\n#NotMyCircus #EnergeticBoundaries #EmotionalSovereignty #SacredAlignment #ElizaJames #RealTalk", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel · 30s", "mp4": "assets/campaign_2027/W05_Not_My_Circus_TalkClip_REAL.mp4", "poster": "assets/campaign_2027/W05_Not_My_Circus_TalkClip_REAL_Poster.png"}}, {"week": "W06", "date": "2027-02-10", "q": "Q1", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · pp. 81–82 & p. 96", "pillar": "Framework: Comfort Zone vs. Comfort Adaptation", "copy": "“The universe is not out to get you—it is out to make you.” — St Germain (p. 96)\n\nMost of the time, the pain isn't the event itself—it's the familiar lens we keep looking through. Swipe to Slide 2 for the Comfort Zone vs. Comfort Adaptation reframe from A Most Extraordinary Journey of Self-Discovery.\n\nSave this for a stretch season when everything feels uncomfortable.\n\nExplore both books at elizareconnection.co.za/books/\n\n#ComfortAdaptation #IllusionOfReality #SovereignConsciousness #ExtraordinaryJourney #MetaphysicalBooks #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W06_Slide1.png", "s2": "assets/campaign_2027/posts/W06_Slide2.png", "poster": "assets/campaign_2027/posts/W06_Slide1.png"}}, {"week": "W07", "date": "2027-02-17", "q": "Q1", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 183", "pillar": "Ascension as a Software Upgrade (Not Hardware)", "copy": "You don't need to become someone else to awaken—you already carry the full hardware inside you.\n\nA Most Extraordinary Journey of Self-Discovery brings together my grounded Cape Town memoir with nine years of direct St Germain dialogues and five practical meditations for everyday life.\n\nComment “UPGRADE” for the direct book link (R450 signed SA copy with courier included, or worldwide on Amazon) — elizareconnection.co.za/books/\n\n#SoftwareUpgrade #BookTrailer #SaintGermain #ShiftInConsciousness #ExtraordinaryJourney #ElizaJames", "media": {"type": "video", "kind": "trailer", "badge": "Trailer Cutdown", "mp4": "assets/campaign_2027/videos/W07_Software_Upgrade_TrailerCut.mp4", "poster": "assets/campaign_2027/videos/W07_Software_Upgrade_TrailerCut_Poster.png"}}, {"week": "W08", "date": "2027-02-24", "q": "Q1", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 77 & p. 81", "pillar": "Contrarian Love: Ego-Based Affection vs. Vibratory Beingness", "copy": "A bracing truth for February from Serapis Bey (Chakra Energetics, pp. 77 & 81):\n\nMost of what we call “love” is really ego-based affection—feeling less afraid when someone behaves the way we want. Real love is not something you do or bargain for; love is a state of vibratory beingness.\n\nSwipe to Slide 2 for the 4 clear differences between fear-based attachment and authentic love.\n\nComment “LOVE” for the book link, or visit elizareconnection.co.za/books/\n\n#TrueLove #ConsciousRelationships #SerapisBey #ChakraEnergetics #HeartChakra #AscendedMasters", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W08_Slide1.png", "s2": "assets/campaign_2027/posts/W08_Slide2.png", "poster": "assets/campaign_2027/posts/W08_Slide1.png"}}, {"week": "W09", "date": "2027-03-03", "q": "Q1", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · pp. 163–164 & 175", "pillar": "The Luciferic Mythology & Yeshua, Son of Man", "copy": "Walk past almost any church and you'll read the words: “God is love.” Yet for generations, people were taught to live in fear of God.\n\nLove and fear cannot sit on the same throne. In this era, we are being asked to use honest discernment instead of swallowing inherited fear.\n\nWhat old fear-based belief did you finally outgrow? Share your thoughts below.\n\nComment “DISCERN” for the link to A Most Extraordinary Journey of Self-Discovery — elizareconnection.co.za/books/\n\n#ChristConsciousness #Yeshua #BeyondDogma #ShadowWork #ExtraordinaryJourney #SacredWisdom", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W09_God_Is_Love_Not_Fear_REAL.mp4", "poster": "assets/campaign_2027/videos/W09_God_Is_Love_Not_Fear_REAL_Poster.png"}}, {"week": "W10", "date": "2027-03-10", "q": "Q1", "book": "Books + Digital PDF Guides", "ref": "Book 2 · p. 222, p. 130 & pp. 227–235", "pillar": "Framework: 4 Prerequisites for Fearless Thinking (Nothing Is 'Gospel')", "copy": "“Nothing can be taken as ‘gospel’—including the Gospel.” — St Germain (p. 222)\n\nSo many seekers hunt for a perfect guru, text, or institution so they never have to do the brave work of thinking for themselves.\n\nSwipe to Slide 2 to save St Germain's 4 prerequisites for clear, fearless thinking (Courage, Objectivity, Compassion, and Gratitude).\n\nRead the full chapter inside A Most Extraordinary Journey of Self-Discovery at elizareconnection.co.za/books/\n\n#CriticalThinking #ProcessOfThinking #SaintGermain #SelfMastery #SpiritualBooks #ElizaReconnection", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W10_Slide1.png", "s2": "assets/campaign_2027/posts/W10_Slide2.png", "poster": "assets/campaign_2027/posts/W10_Slide1.png"}}, {"week": "W11", "date": "2027-03-17", "q": "Q1", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 162, pp. 18–20 & p. 64", "pillar": "Reframing 'Channelling' & The 0.4–0.7 Micron Visible Peephole", "copy": "St Germain was never particularly fond of the word “channelling.” He preferred calling it a conscious collaboration utilising harmonically attuned frequency (Chakra Energetics, p. 162).\n\nOur physical eyes register only a tiny 0.4 to 0.7 micron sliver of the electromagnetic spectrum—there is far more happening around us than our five senses report.\n\nComment “FREQUENCY” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#ChakraEnergetics #FrequencyCollaboration #BlueDanube #13Chakras #SacredGeometry #SpiritualScience", "media": {"type": "video", "kind": "trailer", "badge": "Trailer Cutdown", "mp4": "assets/campaign_2027/videos/W11_Conscious_Collaboration_TrailerCut.mp4", "poster": "assets/campaign_2027/videos/W11_Conscious_Collaboration_TrailerCut_Poster.png"}}, {"week": "W12", "date": "2027-03-24", "q": "Q1", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 64 & p. 71", "pillar": "Framework: St Germain's 7 Rules for Being Human", "copy": "“Most people do not observe their own lives—they're simply in them.” — St Germain (p. 64)\n\nWhen you are completely fused with every passing emotion, every storm feels like who you are. Stepping just one inch back changes everything.\n\nSwipe to Slide 2 and bookmark St Germain's 5 anchor rules for being human (p. 71).\n\nComment “RULES” for the link to A Most Extraordinary Journey of Self-Discovery — elizareconnection.co.za/books/\n\n#7RulesForBeingHuman #SaintGermain #Mindfulness #SelfObservation #ExtraordinaryJourney #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W12_Slide1.png", "s2": "assets/campaign_2027/posts/W12_Slide2.png", "poster": "assets/campaign_2027/posts/W12_Slide1.png"}}, {"week": "W13", "date": "2027-03-31", "q": "Q1", "book": "Dual-Book Signed Bundle (R800)", "ref": "Book 2 · pp. 36–38", "pillar": "Story Hook: 'My Family Thought I Joined a Cult—So My Kids Offered to Buy Witch Hats'", "copy": "Scientists tell us there are at least two trillion observable galaxies in the known universe—and that's estimated to be only 10% of what exists.\n\nSometimes we need to zoom all the way out on the vastness of creation so we can zoom back into our everyday worries with a little more humility, wonder, and calm.\n\nComment “COSMOS” for the link to both books, or visit elizareconnection.co.za/books/\n\n#SpiritualAwakeningStory #FamilyBoundaries #RealTalk #ExtraordinaryJourney #ElizaJames #SouthAfrica", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W13_Two_Trillion_Galaxies_REAL.mp4", "poster": "assets/campaign_2027/videos/W13_Two_Trillion_Galaxies_REAL_Poster.png"}}, {"week": "W14", "date": "2027-04-07", "q": "Q2", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · pp. 87–90, 103 & 124–129", "pillar": "Framework: The 4-Stage Ladder from 'Belief' to 'Being-in-Faith'", "copy": "“Belief is for fools who have no other recourse. Believe nothing. Have faith in Spirit.” — Serapis Bey (Chakra Energetics, p. 89)\n\nRigid belief traps the mind and fears questions. Direct faith opens the heart to lived experience.\n\nSwipe to Slide 2 for the 4-stage ladder from Capital-B Belief to Being-in-Faith (Gnosis). Which stage resonates with you right now? Drop 1, 2, 3, or 4 below.\n\nExplore Chakra Energetics at elizareconnection.co.za/books/\n\n#BeliefVsFaith #Gnosis #SerapisBey #ChakraEnergetics #SpiritualAwakening #Consciousness", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W14_Slide1.png", "s2": "assets/campaign_2027/posts/W14_Slide2.png", "poster": "assets/campaign_2027/posts/W14_Slide1.png"}}, {"week": "W15", "date": "2027-04-14", "q": "Q2", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 17 & pp. 60–62", "pillar": "Higher Cosmic Chakras 8–12 & Why '13th Chakra' Is a Misnomer", "copy": "Standing in your power does not mean putting on armour or trying to act like somebody you're not.\n\nWhether you're in a corporate boardroom, at home with family, or with friends—it is wonderful to simply be authentically who you are without shrinking or fighting.\n\nComment “POWER” for the link to my books, or explore elizareconnection.co.za/books/\n\n#CosmicChakras #13ChakraSystem #IAMPresence #Multidimensional #ChakraEnergetics #ElizaJames", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W15_No_Penguin_Suits_Authenticity_REAL.mp4", "poster": "assets/campaign_2027/videos/W15_No_Penguin_Suits_Authenticity_REAL_Poster.png"}}, {"week": "W16", "date": "2027-04-21", "q": "Q2", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 128, p. 1 & p. 204", "pillar": "Grounded Spirituality: No Airy-Fairy Goody-Two-Shoes", "copy": "“You don't have to give up on life when you step onto the inward path—what nonsense.” (A Most Extraordinary Journey, p. 128)\n\nI am not an airy-fairy spiritual goody-two-shoes, and real spirituality never asks you to stop dancing, laughing, or enjoying being alive. Spirit isn't separate from the flesh—it lives in you now.\n\nSwipe to Slide 2 to meet Book 2, and comment “REAL” for the direct order link — elizareconnection.co.za/books/\n\n#GroundedSpirituality #AuthenticLiving #RealTalk #SpiritualMemoir #ExtraordinaryJourney #CapeTown", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W16_Slide1.png", "s2": "assets/campaign_2027/posts/W16_Slide2.png", "poster": "assets/campaign_2027/posts/W16_Slide1.png"}}, {"week": "W17", "date": "2027-04-28", "q": "Q2", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · pp. 69, 76 & 78–79", "pillar": "Viral Metaphor: The Guitar String Effect & The Lonely Heart Chakra", "copy": "One of St Germain's favourite reminders: “Everywhere you go, you always take the weather with you.”\n\nWalk out the door carrying irritation and you are almost guaranteed to meet grumpy people all day long. Shift the climate inside your own chest first, and notice how quickly the room around you changes.\n\nComment “WEATHER” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#EmpathProtection #EnergyVampires #HeartChakra #ChakraEnergetics #EmotionalBoundaries #SerapisBey", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W17_Take_The_Weather_With_You_REAL.mp4", "poster": "assets/campaign_2027/videos/W17_Take_The_Weather_With_You_REAL_Poster.png"}}, {"week": "W18", "date": "2027-05-05", "q": "Q2", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · pp. 56–60 & pp. 20–23", "pillar": "Framework: Exact Aura Distances & The 'As Above, So Below' Mirror", "copy": "Your subtle energy field isn't vague—it has clear, practical structure.\n\nIn Chakra Energetics (pp. 56–60), Serapis Bey outlines the four energy bodies and their exact reach, from the emotional body hugging less than 1cm off the skin to the spiritual heart field radiating a full arm's length around you.\n\nSwipe to Slide 2 to save the 4-body map.\n\nComment “AURA” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#AuraField #SubtleBodies #Kirlian #ChakraAnatomy #ChakraEnergetics #EnergyWork", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W18_Slide1.png", "s2": "assets/campaign_2027/posts/W18_Slide2.png", "poster": "assets/campaign_2027/posts/W18_Slide1.png"}}, {"week": "W19", "date": "2027-05-12", "q": "Q2", "book": "Books + Reconnective Healing", "ref": "Book 1 · pp. 146–148 | Book 2 · p. 39", "pillar": "Heart-First Breathing Golden Rule & Talking Directly to God", "copy": "Every heavy element in your body—the iron in your blood, the calcium in your bones—was forged inside the heart of a star.\n\nScience and ancient spiritual wisdom are telling the exact same story from two different angles: there is no dead matter, only living, interconnected energy.\n\nComment “STARS” for the link to Chakra Energetics, or visit elizareconnection.co.za/books/\n\n#ConsciousBreathing #HeartChakra #VioletFlame #BreathworkSafety #ChakraEnergetics #ElizaJames", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W19_Star_Detonation_Alchemy_REAL.mp4", "poster": "assets/campaign_2027/videos/W19_Star_Detonation_Alchemy_REAL_Poster.png"}}, {"week": "W20", "date": "2027-05-19", "q": "Q2", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 32 & p. 26", "pillar": "Mother's Month: Stop Sacrificing Yourself to Be Something for Another", "copy": "A tender reflection for Mother's Month from page 32 of A Most Extraordinary Journey of Self-Discovery:\n\n“We sacrifice the self to be something for another, not realising that in doing so we are allowing the slow demise of our own spirit.”\n\nLoving your family deeply never requires erasing yourself. Swipe to Slide 2 for a meaningful signed gift idea (R450 with SA courier included).\n\nComment “GIFT” for the link, or visit elizareconnection.co.za/books/\n\n#MothersMonth #SelfWorth #Boundaries #SignedBook #ExtraordinaryJourney #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W20_Slide1.png", "s2": "assets/campaign_2027/posts/W20_Slide2.png", "poster": "assets/campaign_2027/posts/W20_Slide1.png"}}, {"week": "W21", "date": "2027-05-26", "q": "Q2", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 80, p. 90 & p. 133", "pillar": "Power In vs. Power Over & The Christ Grid Tipping Point", "copy": "We can no longer hide our human prejudices behind “scripture said so” or lay our judgements at the feet of God.\n\nThat era is finished. Spiritual maturity begins the moment we take honest, personal responsibility for our own thoughts, frequency, and choices.\n\nComment “AWAKE” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#PersonalPower #ChristGrid #PlanetaryAwakening #SerapisBey #ChakraEnergetics #Sovereignty", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W21_Personal_Responsibility_Age_REAL.mp4", "poster": "assets/campaign_2027/videos/W21_Personal_Responsibility_Age_REAL_Poster.png"}}, {"week": "W22", "date": "2027-06-02", "q": "Q2", "book": "Dual-Book Signed Bundle (R800)", "ref": "Book 2 · pp. 105–109", "pillar": "Framework: Be a Scientist of Self (4-Step Inner Mastery Loop)", "copy": "“Points of resistance are points of interest. Never deny your inner knowing—but always question your givens.” — St Germain (pp. 105–109)\n\nInstead of judging yourself when an emotional trigger flares up, treat it like a calm scientist gathering data. Swipe to Slide 2 to bookmark the 4-Step Inner Mastery Loop (Observe, Record, Assess, Integrate).\n\nExplore both books at elizareconnection.co.za/books/\n\n#ScientistOfSelf #InnerWork #SelfMastery #SaintGermain #ConsciousWorkshops #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W22_Slide1.png", "s2": "assets/campaign_2027/posts/W22_Slide2.png", "poster": "assets/campaign_2027/posts/W22_Slide1.png"}}, {"week": "W23", "date": "2027-06-09", "q": "Q2", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 190 & p. 69", "pillar": "Contrarian Hit: 'Losing Your Ego Is an Idiot's Calling'", "copy": "As a parent, no matter what my child does, I will always hold love and forgiveness in my heart. There is no way I could ever endlessly punish my own creation.\n\nWhy would we imagine the Creator of the universe to be less loving than an ordinary human parent? It is time to let go of fear-based stories of God.\n\nComment “FREEDOM” for the link to A Most Extraordinary Journey of Self-Discovery — elizareconnection.co.za/books/\n\n#MasterYourEgo #EgoDeathMyth #ShadowWork #SaintGermain #ExtraordinaryJourney #ElizaJames", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W23_Love_Not_Flogging_Creator_REAL.mp4", "poster": "assets/campaign_2027/videos/W23_Love_Not_Flogging_Creator_REAL_Poster.png"}}, {"week": "W24", "date": "2027-06-16", "q": "Q2", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · pp. 138–145 & p. 156", "pillar": "Framework: Prayer ('911 Call') vs. The 5-Step Invocation Order", "copy": "Winter Solstice study note from Chakra Energetics (pp. 138–145):\n\nSerapis Bey calls prayer a spiritual “911 call,” while true invocation is grace and power combined—and the order of the steps matters. Trying to chant “I am light” while your body is still gripped by fear simply stalls out.\n\nSwipe to Slide 2 to save the exact 5-step invocation sequence.\n\nComment “INVOKE” for the book link — elizareconnection.co.za/books/\n\n#Invocation #PrayerVsInvocation #WinterStillness #SerapisBey #ChakraEnergetics #SpiritualPractice", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W24_Slide1.png", "s2": "assets/campaign_2027/posts/W24_Slide2.png", "poster": "assets/campaign_2027/posts/W24_Slide1.png"}}, {"week": "W25", "date": "2027-06-23", "q": "Q2", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · pp. 55–56 & p. 133", "pillar": "Story Hook: 'I Cannot Call You Jesus' + Body & Mind SA Interview", "copy": "When my spiritual journey began in Cape Town, I wasn't looking for blind belief—I questioned everything, pushed back, and stayed stubbornly practical.\n\nHonest doubt isn't the enemy of Spirit; it's the doorway to genuine knowing.\n\nComment “HONEST” for the link to A Most Extraordinary Journey of Self-Discovery — elizareconnection.co.za/books/\n\n#AuthorInterview #SpiritualSkeptic #SaintGermain #BodyAndMindSA #ElizaJames #SpiritualMemoir", "media": {"type": "video", "kind": "trailer", "badge": "Trailer Cutdown", "mp4": "assets/campaign_2027/videos/W25_Skeptic_Breakthrough_TrailerCut.mp4", "poster": "assets/campaign_2027/videos/W25_Skeptic_Breakthrough_TrailerCut_Poster.png"}}, {"week": "W26", "date": "2027-06-30", "q": "Q2", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 127, p. 72 & p. 206", "pillar": "Framework: Power-Hungry vs. Powerful (Mid-Year Audit)", "copy": "“Love without will is useless because unevolved will abuses and overpowers love—every time.” — St Germain (p. 206)\n\nHalfway through the year is a great moment for an honest check-in: are we chasing external control, or standing quietly in inner power? Swipe to Slide 2 for St Germain's 4-point Power-Hungry vs. Powerful audit (p. 127).\n\nSave and send to a leader who values integrity — elizareconnection.co.za/books/\n\n#TruePower #MidYearAudit #ConsciousLeadership #SaintGermain #ExtraordinaryJourney #BookLoversSA", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W26_Slide1.png", "s2": "assets/campaign_2027/posts/W26_Slide2.png", "poster": "assets/campaign_2027/posts/W26_Slide1.png"}}, {"week": "W27", "date": "2027-07-07", "q": "Q3", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 128 & pp. 114–115", "pillar": "Fundamentalists, Materialist Scientists & Relativistic Time", "copy": "When cell biologist Dr. Bruce Lipton released Beyond Darwin, I smiled—because modern biology is finally catching up with what ancient teachers and St Germain shared with us years ago.\n\nConsciousness shapes far more of our lived reality than old materialist textbooks ever admitted.\n\nComment “SCIENCE” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#ScienceMeetsSpirit #QuantumPhysics #WilliamTiller #ChakraEnergetics #FrequencyCoherence #ConsciousScience", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W27_Bruce_Lipton_Science_Spirit_REAL.mp4", "poster": "assets/campaign_2027/videos/W27_Bruce_Lipton_Science_Spirit_REAL_Poster.png"}}, {"week": "W28", "date": "2027-07-14", "q": "Q3", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 51 & p. 53", "pillar": "Viral Metaphor: Soccer Ball & Egg in a Sports Stadium (No Solid Matter)", "copy": "“There is no such thing as matter. There is only energy and interrelationship.” — Serapis Bey (Chakra Energetics, pp. 51–53)\n\nIf you blew a single atom up to the size of a sports stadium, the nucleus would be a soccer ball on the centre spot and the nearest electron an egg high in the stands. Everything else is open vibrational space.\n\nSwipe to Slide 2 to see why shifting your frequency shifts what you experience.\n\nComment “ENERGY” for the book link — elizareconnection.co.za/books/\n\n#QuantumMetaphysics #EnergyAndFrequency #DNAResonance #ChakraEnergetics #SacredScience #Biophysics", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W28_Slide1.png", "s2": "assets/campaign_2027/posts/W28_Slide2.png", "poster": "assets/campaign_2027/posts/W28_Slide1.png"}}, {"week": "W29", "date": "2027-07-21", "q": "Q3", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 201", "pillar": "Start at Home: Fix Your Own Heart (5,000x Magnetic Field)", "copy": "When the world around us feels loud and uncertain, we face one daily choice: sink into collective panic, or stay grounded in the quiet knowing that there is light at the end of the tunnel.\n\nStart at home, steady your own heart first, and notice the calm ripple you bring to your family and community.\n\nComment “CENTER” for the link to A Most Extraordinary Journey of Self-Discovery — elizareconnection.co.za/books/\n\n#HeartCoherence #HeartMath #WayOfTheHeart #SaintGermain #ExtraordinaryJourney #ConsciousLiving", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W29_Light_At_End_Of_Tunnel_REAL.mp4", "poster": "assets/campaign_2027/videos/W29_Light_At_End_Of_Tunnel_REAL_Poster.png"}}, {"week": "W30", "date": "2027-07-28", "q": "Q3", "book": "Books + Reconnective Healing", "ref": "Book 2 · pp. 38–40 & results.html", "pillar": "Story Hook: Sunday Pyjamas Spine-Click & Groote Schuur Remote Proof", "copy": "One Sunday morning in Cape Town, still in my pyjamas making breakfast, I asked God for undeniable physical proof.\n\nTwenty minutes later, my limping brother's spine clicked back into alignment and he was jogging around the room—and I stood there whispering, “Who on earth is doing this?!”\n\nSwipe to Slide 2 for why I refused blind faith and insisted on lived evidence.\n\nComment “PROOF” for the link to A Most Extraordinary Journey of Self-Discovery — elizareconnection.co.za/books/\n\n#EnergyHealingProof #ReconnectiveHealing #GrooteSchuur #CapeTown #ExtraordinaryJourney #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W30_Slide1.png", "s2": "assets/campaign_2027/posts/W30_Slide2.png", "poster": "assets/campaign_2027/posts/W30_Slide1.png"}}, {"week": "W31", "date": "2027-08-04", "q": "Q3", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · pp. 44–46 & p. 51", "pillar": "Women's Month Story: Rejected Over Skin Colour → Built Dream Home at 49", "copy": "A Women's Month reminder from lived experience: standing calmly in your power at work does not happen overnight—it took me over a decade to reach the quiet confidence of saying, “I value myself, I hear you, and I respectfully disagree.”\n\nYou never need to shout to hold your boundary.\n\nTag a woman walking in her quiet strength this August. Comment “WORTH” for the book link — elizareconnection.co.za/books/\n\n#WomensMonthSA #SouthAfricanWomen #Resilience #SingleMomWin #ExtraordinaryJourney #ElizaJames", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W31_Standing_In_Your_Power_Work_REAL.mp4", "poster": "assets/campaign_2027/videos/W31_Standing_In_Your_Power_Work_REAL_Poster.png"}}, {"week": "W32", "date": "2027-08-11", "q": "Q3", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · pp. 93–94 & 104–105", "pillar": "Framework: Serapis Bey's 7-Day 'Love vs. Fear' Choice Audit", "copy": "Want to see exactly where your energy is leaking this week?\n\nTry Serapis Bey's refreshingly honest 7-Day “F or L” Audit from Chakra Energetics (pp. 90–94): three times a day, look at your physical, emotional, and mental choices and simply tag them Fear (F) or Love (L).\n\nSwipe to Slide 2, screenshot the tracker, and try it without guilt—just pure awareness.\n\nExplore Chakra Energetics at elizareconnection.co.za/books/\n\n#7DayChallenge #LoveVsFear #EnergyAudit #Biophotons #ChakraEnergetics #SelfAwareness", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W32_Slide1.png", "s2": "assets/campaign_2027/posts/W32_Slide2.png", "poster": "assets/campaign_2027/posts/W32_Slide1.png"}}, {"week": "W33", "date": "2027-08-18", "q": "Q3", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 136 & p. 153", "pillar": "Psychological Truth Bombs: 'Blame Is Shame Projected' & Releasing Fear", "copy": "“Blame is shame projected.” — Serapis Bey (Chakra Energetics, pp. 136 & 153)\n\nAnd you cannot paste “love and light” over fear without honestly releasing the fear first. Surrendering the fear IS how you choose love.\n\nSave this quiet 10-second reminder for whenever heavy feelings surface.\n\nComment “RELEASE” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#ShadowWork #EmotionalMaturity #BlameAndShame #SerapisBey #ChakraEnergetics #ElizaJames", "media": {"type": "video", "kind": "ambient", "badge": "Ambient Aura Loop", "mp4": "assets/campaign_2027/videos/W33_Blame_Is_Shame_AmbientReel.mp4", "poster": "assets/campaign_2027/videos/W33_Blame_Is_Shame_AmbientReel_Poster.png"}}, {"week": "W34", "date": "2027-08-25", "q": "Q3", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 191 & p. 122", "pillar": "Why Capital-'T' Truth Is Always Wrong + Owning Your Own Stuff", "copy": "“If you ever put a capital ‘T’ on what you think is True, you're wrong. God gets to use the capital—the rest of us go with the small letter.” — St Germain (p. 191)\n\nReal wisdom stays humble, curious, and willing to revise old certainties. Swipe to Slide 2 for 4 ways small-‘t’ humility keeps your mind open.\n\nSend this to someone who loves thoughtful, ego-free conversation — elizareconnection.co.za/books/\n\n#Wisdom #PersonalResponsibility #SaintGermain #ExtraordinaryJourney #ConsciousWorkshops #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W34_Slide1.png", "s2": "assets/campaign_2027/posts/W34_Slide2.png", "poster": "assets/campaign_2027/posts/W34_Slide1.png"}}, {"week": "W35", "date": "2027-09-01", "q": "Q3", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · pp. 148–153 & p. 138", "pillar": "Spring Story: Asked for Past-Life Regression → Landed in a Future Life", "copy": "“One forgives to save oneself from constant, endless replaying of ancient dramas—which, by the way, are not even accurate anymore.” — St Germain (p. 138)\n\nForgiveness is never saying someone's behaviour was okay. It is simply evicting an old story from renting free space in your nervous system.\n\nComment “FORGIVE” for the link to A Most Extraordinary Journey of Self-Discovery — elizareconnection.co.za/books/\n\n#SpringRenewal #Forgiveness #FutureSelf #HealingJourney #ExtraordinaryJourney #CapeTownSpring", "media": {"type": "video", "kind": "ambient", "badge": "Ambient Aura Loop", "mp4": "assets/campaign_2027/videos/W35_Forgiveness_Freedom_AmbientReel.mp4", "poster": "assets/campaign_2027/videos/W35_Forgiveness_Freedom_AmbientReel_Poster.png"}}, {"week": "W36", "date": "2027-09-08", "q": "Q3", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 64, p. 149 & p. 72", "pillar": "Ascension Is a Process (Not an Exam) + The Whole World Is the Temple", "copy": "“Ascension is a process, not an exam you pass once only.” — Serapis Bey (Chakra Energetics, pp. 72 & 149)\n\nYou don't have to pack your bags for a mountaintop monastery to grow spiritually. As Serapis Bey reminds us, the entire world has become the temple—traffic jams, kitchens, and Monday mornings included.\n\nSwipe to Slide 2 and comment “TEMPLE” for the book link — elizareconnection.co.za/books/\n\n#AscensionProcess #CuredVsHealed #EverydayMystic #ChakraEnergetics #SerapisBey #ElizaReconnection", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W36_Slide1.png", "s2": "assets/campaign_2027/posts/W36_Slide2.png", "poster": "assets/campaign_2027/posts/W36_Slide1.png"}}, {"week": "W37", "date": "2027-09-15", "q": "Q3", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · pp. 112–119", "pillar": "Viral Metaphor: Why Deep-Sea Fish Explode & Why You Fall Asleep in Meditation", "copy": "Ever fallen asleep halfway through a meditation and felt guilty?\n\nIn Chakra Energetics (pp. 117–119), we learn it isn't failure—it's your body's built-in circuit breaker! Like a deep-sea fish rising slowly to the surface, your nervous system integrates higher frequencies safely in stages.\n\nComment “CALM” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#MeditationTips #12Dimensions #SpiritualGrounding #SerapisBey #ChakraEnergetics #Metaphysics", "media": {"type": "video", "kind": "ambient", "badge": "Ambient Aura Loop", "mp4": "assets/campaign_2027/videos/W37_Cosmic_Circuit_Breaker_AmbientReel.mp4", "poster": "assets/campaign_2027/videos/W37_Cosmic_Circuit_Breaker_AmbientReel_Poster.png"}}, {"week": "W38", "date": "2027-09-22", "q": "Q3", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · p. 43 & pp. 75–77", "pillar": "Heritage Week: 'GOD Has No Religion' & The Campfire/Embers Collective Model", "copy": "Happy Heritage Week, South Africa.\n\nGod, Allah, Krishna, Buddha, Great Spirit, Ancestor—whatever sacred name speaks to your heart, no one can cast doubt on your direct, personal relationship with the Divine (A Most Extraordinary Journey, p. 43).\n\nSwipe to Slide 2 for the Campfire & Embers reflection on unity without uniformity.\n\nExplore both books at elizareconnection.co.za/books/\n\n#HeritageDaySA #GodHasNoReligion #CollectiveConsciousness #OneSource #ExtraordinaryJourney #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W38_Slide1.png", "s2": "assets/campaign_2027/posts/W38_Slide2.png", "poster": "assets/campaign_2027/posts/W38_Slide1.png"}}, {"week": "W39", "date": "2027-09-29", "q": "Q3", "book": "Dual-Book Signed Bundle (R800)", "ref": "Book 2 · p. 15 & Trailer V4", "pillar": "Q3 Finale: 9 Years of Harmonically Attuned Frequency (4-Scene Trailer)", "copy": "Nine years of direct dialogues recorded in Lakeside, Cape Town—paired with the 13-chakra foundation of Chakra Energetics.\n\nTwo grounded companions for anyone who wants honest spiritual clarity without dogma, fluff, or fear.\n\nComment “LIBRARY” for the direct link to both books (R450 each or R800 signed SA bundle with courier included) — elizareconnection.co.za/books/\n\n#ExtraordinaryJourney #OfficialTrailer #SaintGermain #SpiritualBooks #ElizaJames #AgeOfAquarius", "media": {"type": "video", "kind": "trailer", "badge": "Trailer Cutdown", "mp4": "assets/campaign_2027/videos/W39_Q3_Nine_Years_Frequency_TrailerCut.mp4", "poster": "assets/campaign_2027/videos/W39_Q3_Nine_Years_Frequency_TrailerCut_Poster.png"}}, {"week": "W40", "date": "2027-10-06", "q": "Q4", "book": "Dual-Book Signed Bundle (R800)", "ref": "Book 1 · p. 48 | Book 2 · p. 13", "pillar": "Q4 Launch: The Map in Your Back Pocket + The Lived Journey", "copy": "You don't need another guru telling you who to be. You simply need a clear map and the courage to walk your own road.\n\nChakra Energetics maps the energy body; A Most Extraordinary Journey walks the lived human story alongside it.\n\nComment “MAP” for the link to the signed dual-book bundle — elizareconnection.co.za/books/\n\n#BookBundle #SignedBooks #ChakraEnergetics #ExtraordinaryJourney #SpiritualGifts #ElizaJames", "media": {"type": "video", "kind": "ambient", "badge": "Ambient Aura Loop", "mp4": "assets/campaign_2027/videos/W40_Map_In_Your_Pocket_AmbientReel.mp4", "poster": "assets/campaign_2027/videos/W40_Map_In_Your_Pocket_AmbientReel_Poster.png"}}, {"week": "W41", "date": "2027-10-13", "q": "Q4", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · pp. 95–96", "pillar": "Viral Metaphor: Driving Off a Coastal Cliff (What Prophecy Really Is)", "copy": "“Any fool who tells you that it is all predicted beforehand—walk away, for they know nothing.” — Serapis Bey (Chakra Energetics, pp. 95–96)\n\nDoom-prophecy thrives on helplessness. Swipe to Slide 2 for Serapis Bey's unforgettable Coastal Cliff metaphor on what prophecy actually shows—and how free will turns the wheel.\n\nSend this to a friend who needs relief from doom-scrolling — elizareconnection.co.za/books/\n\n#ProphecyDebunked #FreeWill #AgeOfAquarius #ChakraEnergetics #SerapisBey #ConsciousChoice", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W41_Slide1.png", "s2": "assets/campaign_2027/posts/W41_Slide2.png", "poster": "assets/campaign_2027/posts/W41_Slide1.png"}}, {"week": "W42", "date": "2027-10-20", "q": "Q4", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · pp. 130–136 & p. 100", "pillar": "Story Hook: The Suicide Bomber Test (Destroying Toxic 'Love & Light')", "copy": "Across centuries and traditions, every great scripture whispered the same two words: Know thyself.\n\nDiscernment in this era means refusing to outsource our conscience or hide human bias behind sacred texts—and taking calm, full responsibility for who we are.\n\nComment “TRUTH” for the link to A Most Extraordinary Journey of Self-Discovery — elizareconnection.co.za/books/\n\n#ToxicPositivity #SpiritualBypassing #SaintGermain #FierceCompassion #ExtraordinaryJourney #ElizaJames", "media": {"type": "video", "kind": "real_talk", "badge": "Real Talk Reel", "mp4": "assets/campaign_2027/videos/W42_Know_Thyself_Discernment_REAL.mp4", "poster": "assets/campaign_2027/videos/W42_Know_Thyself_Discernment_REAL_Poster.png"}}, {"week": "W43", "date": "2027-10-27", "q": "Q4", "book": "Books + Reconnective Healing", "ref": "Book 2 · p. 30 & results.html", "pillar": "October Story: The Garage Ghost Over My Bed & Multi-Generational Calm", "copy": "A true Cape Town story for late October (A Most Extraordinary Journey, p. 30):\n\nEvery night my newlywed husband worked late, a tall shadow walked across our garage flat and leaned over my bed. Instead of panicking, I eventually looked up and thought: “You again.”\n\nSwipe to Slide 2 for why steady, calm observation dissolves fear faster than fighting ever can.\n\nComment “STORY” for the book link — elizareconnection.co.za/books/\n\n#GhostStory #FearToCalm #ReconnectiveHealing #CapeTownStories #ExtraordinaryJourney #ElizaJames", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W43_Slide1.png", "s2": "assets/campaign_2027/posts/W43_Slide2.png", "poster": "assets/campaign_2027/posts/W43_Slide1.png"}}, {"week": "W44", "date": "2027-11-03", "q": "Q4", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 101 & pp. 154–155", "pillar": "Viral Metaphor: The First-Grader Conducting the Orchestra (True Surrender)", "copy": "“Surrendering is not a thing that you do; it is a state of beingness. You cannot try to cross the void—you can only cross the void.” — Serapis Bey (Chakra Energetics, p. 101)\n\nLet your shoulders drop for ten seconds as you watch this loop. Notice what softens when you stop forcing.\n\nComment “SURRENDER” for the link to Chakra Energetics — elizareconnection.co.za/books/\n\n#Surrender #BurnoutRecovery #LettingGo #SerapisBey #ChakraEnergetics #MentalClarity", "media": {"type": "video", "kind": "ambient", "badge": "Ambient Aura Loop", "mp4": "assets/campaign_2027/videos/W44_Surrendering_Beingness_AmbientReel.mp4", "poster": "assets/campaign_2027/videos/W44_Surrendering_Beingness_AmbientReel_Poster.png"}}, {"week": "W45", "date": "2027-11-10", "q": "Q4", "book": "Dual-Book Signed Bundle (R800)", "ref": "Book 2 · pp. 102–103 & PayFast Dedications", "pillar": "Early Holiday Gifting + The Two Roads of Every Human Sensation", "copy": "Every sensation in human life leads down one of two roads: emotional attachment and endless craving, or calm objective observation and inner freedom (A Most Extraordinary Journey, pp. 102–103).\n\nSwipe to Slide 2 for early November holiday gifting—personally inscribed signed bundles (R800 for both books with tracked SA courier included).\n\nComment “BUNDLE” for the direct order link — elizareconnection.co.za/books/\n\n#MeaningfulGifts #SignedByTheAuthor #SouthAfricanBooks #SpiritualGifting #ChakraEnergetics #ExtraordinaryJourney", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W45_Slide1.png", "s2": "assets/campaign_2027/posts/W45_Slide2.png", "poster": "assets/campaign_2027/posts/W45_Slide1.png"}}, {"week": "W46", "date": "2027-11-17", "q": "Q4", "book": "Extraordinary Journey (Book 2)", "ref": "Book 1 · p. 105 | Book 2 · p. 171", "pillar": "Grace Is 'Spiritual Grease' + Who Do You Know Yourself to Be?", "copy": "Serapis Bey once made our whole Cape Town class laugh by saying: “Grace is like spiritual grease, you know. You may quote me.” (Chakra Energetics, p. 105)\n\nPaired with St Germain's deepest question (Book 2, p. 171): the secret to life is not what you believe—it is who you quietly know yourself to be.\n\nComment “GRACE” for the link to both books — elizareconnection.co.za/books/\n\n#Grace #KnowThyself #SerapisBey #SaintGermain #ExtraordinaryJourney #ElizaJames", "media": {"type": "video", "kind": "ambient", "badge": "Ambient Aura Loop", "mp4": "assets/campaign_2027/videos/W46_Grace_Spiritual_Grease_AmbientReel.mp4", "poster": "assets/campaign_2027/videos/W46_Grace_Spiritual_Grease_AmbientReel_Poster.png"}}, {"week": "W47", "date": "2027-11-24", "q": "Q4", "book": "Chakra Energetics (Book 1)", "ref": "Book 1 · p. 83 & p. 68", "pillar": "Global Reader Spotlight: You Volunteered for Earth (Worldwide Amazon + SA Direct)", "copy": "“You have all volunteered, my beloved ones—you have not been sent on any punishment assignment.” — Serapis Bey (Chakra Energetics, p. 83)\n\nWhenever life on Earth feels heavy, remember you chose to be here with courage. And as page 68 adds: want to see a deva? Look closely at the human being standing right beside you.\n\nSwipe to Slide 2 and share this with someone who needs encouragement today — elizareconnection.co.za/books/\n\n#AvailableWorldwide #AmazonKindle #MetaphysicalBooks #ChakraEnergetics #ExtraordinaryJourney #GlobalSeekers", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W47_Slide1.png", "s2": "assets/campaign_2027/posts/W47_Slide2.png", "poster": "assets/campaign_2027/posts/W47_Slide1.png"}}, {"week": "W48", "date": "2027-12-01", "q": "Q4", "book": "Dual-Book Signed Bundle (R800)", "ref": "Book 1 · p. 67 & SA Courier Cutoff", "pillar": "Final SA Pre-Christmas Courier Cutoff + Purity Through Surrender", "copy": "Give someone a gift they will still be highlighting years from now.\n\nSigned copies of Chakra Energetics and A Most Extraordinary Journey of Self-Discovery (R450 each or R800 for the signed bundle, tracked SA courier included) are open for December holiday dispatch—plus Amazon Paperback & Kindle worldwide.\n\nComment “GIFT” for the direct order link, or visit elizareconnection.co.za/books/\n\n#DecemberReading #HolidayBooksSA #SignedCopy #Surrender #ElizaJames #ConsciousGifting", "media": {"type": "video", "kind": "ambient", "badge": "Ambient Aura Loop", "mp4": "assets/campaign_2027/videos/W48_SA_Courier_Cutoff_AmbientReel.mp4", "poster": "assets/campaign_2027/videos/W48_SA_Courier_Cutoff_AmbientReel_Poster.png"}}, {"week": "W49", "date": "2027-12-08", "q": "Q4", "book": "Books + Reconnective Healing", "ref": "Book 2 · pp. 50–51 & p. 147", "pillar": "Story Hook: Park Bench Headphones by the Lake → Flying Into the Sun", "copy": "I used to swear that “meditation is just not my thing.”\n\nThen one sunny Cape Town afternoon on a park bench by the lake with headphones playing Desert Rose, my awareness expanded straight into the sun (A Most Extraordinary Journey, pp. 50–51). As I joked on page 147: “If that's hallucination—bring it on!”\n\nSwipe to Slide 2 for your December summer reading list, and comment “SUMMER” for the link — elizareconnection.co.za/books/\n\n#LakesideCapeTown #CapeTownHolidays #SummerReading #SacredMusic #ExtraordinaryJourney #ElizaReconnection", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W49_Slide1.png", "s2": "assets/campaign_2027/posts/W49_Slide2.png", "poster": "assets/campaign_2027/posts/W49_Slide1.png"}}, {"week": "W50", "date": "2027-12-15", "q": "Q4", "book": "Extraordinary Journey (Book 2)", "ref": "Book 2 · 1-Year Anniversary (15 Dec)", "pillar": "1-Year Anniversary of 'A Most Extraordinary Journey of Self-Discovery'", "copy": "One year ago on 15 December, A Most Extraordinary Journey of Self-Discovery stepped out into the world.\n\nThank you to every reader in South Africa and around the globe who has read, highlighted, shared, and messaged about how these pages landed in your life.\n\nComment “CELEBRATE” for the direct link to both books — elizareconnection.co.za/books/\n\n#BookAnniversary #ExtraordinaryJourney #SaintGermain #SpiritualMemoir #ElizaJames #Grateful", "media": {"type": "video", "kind": "trailer", "badge": "Trailer Cutdown", "mp4": "assets/campaign_2027/videos/W50_One_Year_Anniversary_TrailerCut.mp4", "poster": "assets/campaign_2027/videos/W50_One_Year_Anniversary_TrailerCut_Poster.png"}}, {"week": "W51", "date": "2027-12-22", "q": "Q4", "book": "Chakra Energetics (Book 1)", "ref": "Book 2 · p. 142 & pp. 237–245", "pillar": "Framework: Daily Spiritual Hygiene & The 5 Core Meditations (Solstice)", "copy": "“If prayer can be described as ‘talking mode’, then meditation can be described as ‘listening mode’. The point of meditation is to go from doing to being.” (A Most Extraordinary Journey, p. 142)\n\nSwipe to Slide 2 for a Summer Solstice gift: the 5 daily core meditations from the back of Book 2 so spiritual hygiene becomes as natural as brushing your teeth.\n\nSave this for your morning ritual — elizareconnection.co.za/books/\n\n#SummerSolstice #MeditationToolkit #VioletFlame #KindleBooks #ChakraEnergetics #ExtraordinaryJourney", "media": {"type": "visual", "kind": "visual", "badge": "2-Slide Visual Pair", "s1": "assets/campaign_2027/posts/W51_Slide1.png", "s2": "assets/campaign_2027/posts/W51_Slide2.png", "poster": "assets/campaign_2027/posts/W51_Slide1.png"}}, {"week": "W52", "date": "2027-12-29", "q": "Q4", "book": "Dual-Book Signed Bundle (R800)", "ref": "Book 2 · p. 180", "pillar": "Year-End Blessing: You Can Do Everything About the State of Your Humanity", "copy": "“Know this: you can do nothing about the state of humanity, but you can do everything about the state of your humanity.” — St Germain (p. 180)\n\nThank you for walking through 2027 with curiosity, discernment, and heart. Carry steady, sovereign calm into the new year ahead.\n\nComment “NEWYEAR” for the link to both books — elizareconnection.co.za/books/\n\n#SacredAlignment #NewYearBlessing #SaintGermain #ElizaJames #SovereignSoul #Into2028", "media": {"type": "video", "kind": "ambient", "badge": "Ambient Aura Loop", "mp4": "assets/campaign_2027/videos/W52_State_Of_Your_Humanity_AmbientReel.mp4", "poster": "assets/campaign_2027/videos/W52_State_Of_Your_Humanity_AmbientReel_Poster.png"}}];
+    const LOCAL_KEY = 'eliza_2027_reviews_local_fallback_v1';
+    const NAME_KEY = 'eliza_2027_reviewer_name';
+    let activeQ = 'ALL';
+    let activeK = 'ALL';
+    let activeS = 'ALL';
+    let viewMode = 'grid';
+    let storageMode = 'local';
+    let reviews = {};
+    let openModalWeek = null;
+
+    const reviewerEl = document.getElementById('reviewerName');
+    try {
+      const savedName = localStorage.getItem(NAME_KEY);
+      if (savedName) reviewerEl.value = savedName;
+    } catch (_e) {}
+    reviewerEl.addEventListener('change', () => {
+      const v = reviewerEl.value.trim() || 'Eliza';
+      reviewerEl.value = v;
+      try { localStorage.setItem(NAME_KEY, v); } catch (_e) {}
+    });
+
+    function getAuthor() { return (reviewerEl.value || 'Eliza').trim().slice(0, 40) || 'Eliza'; }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"]/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+    }
+
+    function getReview(wk) {
+      const r = reviews[wk] || {};
+      return {
+        status: r.status || 'pending',
+        updatedBy: r.updatedBy || '',
+        updatedAt: r.updatedAt || '',
+        captionOverride: typeof r.captionOverride === 'string' ? r.captionOverride : null,
+        comments: Array.isArray(r.comments) ? r.comments : [],
+      };
+    }
+
+    function getCaption(w) {
+      const r = getReview(w.week);
+      return r.captionOverride !== null ? r.captionOverride : w.copy;
+    }
+
+    function saveLocalBackup() {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(reviews)); } catch (_e) {}
+    }
+
+    function loadLocalBackup() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) reviews = JSON.parse(raw) || {};
+      } catch (_e) { reviews = {}; }
+    }
+
+    function updateSyncBadge() {
+      const badge = document.getElementById('syncBadge');
+      if (storageMode === 'upstash-redis') {
+        badge.className = 'sync-dot cloud';
+        badge.textContent = '● Cloud Synced Across PCs ✓';
+      } else {
+        badge.className = 'sync-dot';
+        badge.textContent = '● Local Preview (Connect Upstash on Vercel)';
+      }
+    }
+
+    async function loadReviews(silent = false) {
+      if (window.location.protocol === 'file:') {
+        storageMode = 'local';
+        loadLocalBackup();
+        updateSyncBadge();
+        render();
+        return;
+      }
+      try {
+        const resp = await fetch('/api/reviews', { cache: 'no-store' });
+        const data = await resp.json();
+        if (resp.ok && data.storage === 'upstash-redis') {
+          storageMode = 'upstash-redis';
+          reviews = data.reviews || {};
+          saveLocalBackup();
+          if (!silent) showToast('Synced latest approvals from cloud ✓');
+        } else {
+          storageMode = 'local';
+          loadLocalBackup();
+        }
+      } catch (_err) {
+        storageMode = 'local';
+        loadLocalBackup();
+      }
+      updateSyncBadge();
+      render();
+      if (openModalWeek) {
+        const w = WEEKS.find((x) => x.week === openModalWeek);
+        if (w) openModal(w);
+      }
+    }
+
+    async function mutateReview(week, payload) {
+      const author = getAuthor();
+      const body = Object.assign({ week, author }, payload);
+
+      if (storageMode === 'upstash-redis') {
+        try {
+          const resp = await fetch('/api/reviews', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            showToast(data.error || 'Could not save update');
+            return false;
+          }
+          reviews[week] = data.review;
+          saveLocalBackup();
+          showToast(`Saved ${week} to cloud ✓`);
+          render();
+          if (openModalWeek === week) {
+            const w = WEEKS.find((x) => x.week === week);
+            if (w) openModal(w);
+          }
+          return true;
+        } catch (_err) {
+          showToast('Network error — please retry');
+          return false;
+        }
+      }
+
+      // Local fallback when testing offline before Vercel Upstash Redis is connected
+      const rec = getReview(week);
+      const now = new Date().toISOString();
+      if (payload.action === 'set_status') rec.status = payload.status;
+      if (payload.action === 'add_comment') {
+        rec.comments.push({ id: Date.now().toString(36), author, text: payload.text, createdAt: now });
+      }
+      if (payload.action === 'delete_comment') {
+        rec.comments = rec.comments.filter((c) => c.id !== payload.commentId);
+      }
+      if (payload.action === 'save_caption') rec.captionOverride = payload.caption;
+      if (payload.action === 'reset_caption') rec.captionOverride = null;
+      rec.updatedBy = author;
+      rec.updatedAt = now;
+      reviews[week] = rec;
+      saveLocalBackup();
+      showToast(`Saved ${week} locally (connect Upstash on Vercel for cross-PC sync)`);
+      render();
+      if (openModalWeek === week) {
+        const w = WEEKS.find((x) => x.week === week);
+        if (w) openModal(w);
+      }
+      return true;
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · ' +
+               d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+      } catch (_e) { return ''; }
+    }
+
+    function copyText(btn, text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied Caption ✓';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        }).catch(() => {});
+      }
+    }
+
+    function updateProgressBar() {
+      let approved = 0, edits = 0, pending = 0, commentsTotal = 0;
+      WEEKS.forEach((w) => {
+        const r = getReview(w.week);
+        if (r.status === 'approved') approved++;
+        else if (r.status === 'needs_edits') edits++;
+        else pending++;
+        commentsTotal += r.comments.length;
+      });
+      document.getElementById('progressPills').innerHTML = `
+        <span class="stat-pill approved">Approved: <strong>${approved}</strong> / 52</span>
+        <span class="stat-pill edits">Needs Edits: <strong>${edits}</strong></span>
+        <span class="stat-pill">Pending: <strong>${pending}</strong></span>
+        <span class="stat-pill">Comments: <strong>${commentsTotal}</strong></span>
+        <span class="stat-pill"><strong>25</strong> Visual Pairs · <strong>14</strong> Real Talks · <strong>5</strong> Trailers · <strong>8</strong> Aura Loops</span>`;
+    }
+
+    function filtered() {
+      return WEEKS.filter((w) => {
+        const st = getReview(w.week).status;
+        return (activeQ === 'ALL' || w.q === activeQ) &&
+               (activeK === 'ALL' || w.media.kind === activeK) &&
+               (activeS === 'ALL' || st === activeS);
+      });
+    }
+
+    function renderReviewControlsHtml(w, scope) {
+      const r = getReview(w.week);
+      const cap = getCaption(w);
+      const commentHtml = r.comments.length
+        ? r.comments.map((c) => `
+            <div class="comment-item">
+              <div class="comment-head">
+                <span>${esc(c.author)} · ${esc(fmtTime(c.createdAt))}</span>
+                <button class="mini-link" data-del-comment="${esc(c.id)}" data-wk="${esc(w.week)}">Remove</button>
+              </div>
+              <div>${esc(c.text)}</div>
+            </div>`).join('')
+        : `<div style="font-size:0.74rem;color:#7B6A5F;">No comments yet. Leave a note below for changes or approval.</div>`;
+
+      return `
+        <div class="review-bar">
+          <button class="rev-btn ${r.status === 'approved' ? 'on-approved' : ''}" data-set-st="approved" data-wk="${esc(w.week)}">Approve ✓</button>
+          <button class="rev-btn ${r.status === 'needs_edits' ? 'on-needs_edits' : ''}" data-set-st="needs_edits" data-wk="${esc(w.week)}">Needs Edits ✎</button>
+          <button class="rev-btn ${r.status === 'pending' ? 'on-pending' : ''}" data-set-st="pending" data-wk="${esc(w.week)}">Pending</button>
+        </div>
+        ${r.updatedBy ? `<div style="font-size:0.71rem;color:#7B6A5F;">Last updated by <strong>${esc(r.updatedBy)}</strong> · ${esc(fmtTime(r.updatedAt))}</div>` : ''}
+
+        <div class="caption-label">
+          <span>Publish-Ready Caption ${r.captionOverride !== null ? '(Edited)' : ''}</span>
+          <button class="mini-link" data-edit-cap="${esc(scope)}-${esc(w.week)}">Edit Caption</button>
+        </div>
+        <div class="caption-box" id="capbox-${esc(scope)}-${esc(w.week)}">${esc(cap)}</div>
+        <div id="capedit-${esc(scope)}-${esc(w.week)}" style="display:none;flex-direction:column;gap:6px;">
+          <textarea class="caption-editor" id="capta-${esc(scope)}-${esc(w.week)}">${esc(cap)}</textarea>
+          <div style="display:flex;gap:6px;">
+            <button class="comment-send" data-save-cap="${esc(w.week)}" data-scope="${esc(scope)}">Save Caption</button>
+            <button class="btn" data-cancel-cap="${esc(scope)}-${esc(w.week)}">Cancel</button>
+            ${r.captionOverride !== null ? `<button class="btn" data-reset-cap="${esc(w.week)}">Reset Default</button>` : ''}
+          </div>
+        </div>
+
+        <div class="comments-wrap">
+          <div class="caption-label"><span>Review Comments (${r.comments.length})</span></div>
+          ${commentHtml}
+          <form class="comment-form" data-comment-form="${esc(w.week)}">
+            <input class="comment-input" type="text" placeholder="Add a comment or edit request..." maxlength="1000" required />
+            <button class="comment-send" type="submit">Post</button>
+          </form>
+        </div>`;
+    }
+
+    function bindReviewHandlers(container) {
+      container.querySelectorAll('[data-set-st]').forEach((btn) => {
+        btn.addEventListener('click', () => mutateReview(btn.dataset.wk, { action: 'set_status', status: btn.dataset.setSt }));
+      });
+      container.querySelectorAll('[data-comment-form]').forEach((form) => {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = form.querySelector('input');
+          const text = input.value.trim();
+          if (!text) return;
+          const ok = await mutateReview(form.dataset.commentForm, { action: 'add_comment', text });
+          if (ok) input.value = '';
+        });
+      });
+      container.querySelectorAll('[data-del-comment]').forEach((btn) => {
+        btn.addEventListener('click', () => mutateReview(btn.dataset.wk, { action: 'delete_comment', commentId: btn.dataset.delComment }));
+      });
+      container.querySelectorAll('[data-edit-cap]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.editCap;
+          document.getElementById('capbox-' + id).style.display = 'none';
+          document.getElementById('capedit-' + id).style.display = 'flex';
+        });
+      });
+      container.querySelectorAll('[data-cancel-cap]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.cancelCap;
+          document.getElementById('capedit-' + id).style.display = 'none';
+          document.getElementById('capbox-' + id).style.display = 'block';
+        });
+      });
+      container.querySelectorAll('[data-save-cap]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const wk = btn.dataset.saveCap;
+          const sc = btn.dataset.scope;
+          const val = document.getElementById('capta-' + sc + '-' + wk).value.trim();
+          if (val) mutateReview(wk, { action: 'save_caption', caption: val });
+        });
+      });
+      container.querySelectorAll('[data-reset-cap]').forEach((btn) => {
+        btn.addEventListener('click', () => mutateReview(btn.dataset.resetCap, { action: 'reset_caption' }));
+      });
+    }
+
+    function openModal(w) {
+      openModalWeek = w.week;
+      const modal = document.getElementById('modal');
+      const inner = document.getElementById('modalInner');
+      let mediaHtml = '';
+      if (w.media.type === 'video') {
+        mediaHtml = `<div class="card-media"><video controls playsinline poster="${esc(w.media.poster)}" src="${esc(w.media.mp4)}"></video></div>`;
+      } else {
+        mediaHtml = `
+          <div class="card-media">
+            <img id="modalImg" src="${esc(w.media.s1)}" alt="${esc(w.week)}" />
+            <div class="slide-toggle">
+              <button class="slide-btn on" id="mBtn1">Slide 1</button>
+              <button class="slide-btn" id="mBtn2">Slide 2</button>
+            </div>
+          </div>`;
+      }
+      inner.innerHTML = `
+        ${mediaHtml}
+        <div class="modal-right">
+          <div class="card-meta">
+            <span class="wk-tag">${esc(w.week)} · ${esc(w.date)}</span>
+            <button class="btn" id="closeModalBtn">Close ✕</button>
+          </div>
+          <h2 class="card-title">${esc(w.pillar)}</h2>
+          <div class="card-ref">${esc(w.book)} · ${esc(w.ref)}</div>
+          ${renderReviewControlsHtml(w, 'modal')}
+          <div class="card-actions">
+            <button class="copy-btn" id="modalCopyBtn">Copy Caption &amp; Hashtags</button>
+            <a class="open-btn" target="_blank" href="${esc(w.media.type === 'video' ? w.media.mp4 : w.media.s1)}">Open Full File</a>
+          </div>
+        </div>`;
+      modal.classList.add('open');
+      document.getElementById('closeModalBtn').onclick = () => {
+        openModalWeek = null;
+        modal.classList.remove('open');
+        inner.innerHTML = '';
+      };
+      document.getElementById('modalCopyBtn').onclick = (e) => copyText(e.currentTarget, getCaption(w));
+      const b1 = document.getElementById('mBtn1');
+      const b2 = document.getElementById('mBtn2');
+      if (b1 && b2) {
+        b1.onclick = () => { document.getElementById('modalImg').src = w.media.s1; b1.classList.add('on'); b2.classList.remove('on'); };
+        b2.onclick = () => { document.getElementById('modalImg').src = w.media.s2; b2.classList.add('on'); b1.classList.remove('on'); };
+      }
+      bindReviewHandlers(inner);
+    }
+
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') {
+        openModalWeek = null;
+        e.currentTarget.classList.remove('open');
+        document.getElementById('modalInner').innerHTML = '';
+      }
+    });
+
+    function render() {
+      updateProgressBar();
+      const items = filtered();
+      document.getElementById('countNote').textContent = `Showing ${items.length} of 52 weekly posts · Click any tile to approve, comment, edit caption, or play video.`;
+      const root = document.getElementById('contentRoot');
+
+      if (viewMode === 'grid') {
+        const tiles = items.map((w, idx) => {
+          const r = getReview(w.week);
+          const stLbl = r.status === 'approved' ? '✓ Approved' : (r.status === 'needs_edits' ? '✎ Needs Edits' : 'Pending');
+          return `
+            <div class="ig-tile st-${esc(r.status)}" data-idx="${idx}">
+              <img loading="lazy" src="${esc(w.media.poster)}" alt="${esc(w.week)}" />
+              <span class="ig-badge">${esc(w.week)} · ${esc(w.date.slice(5))}</span>
+              <span class="ig-type">${w.media.type === 'video' ? '▶ Reel' : '◫ 2 Slides'}</span>
+              <div class="ig-status-bar">
+                <span class="st-chip ${esc(r.status)}">${stLbl}</span>
+                ${r.comments.length ? `<span class="st-chip">💬 ${r.comments.length}</span>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+        root.innerHTML = `
+          <div class="ig-shell">
+            <div class="ig-header">
+              <img class="ig-avatar" src="assets/eliza-headshot.jpg" alt="Eliza James" />
+              <div>
+                <div class="ig-handle">@elizareconnection · Eliza James</div>
+                <div class="ig-bio">Author of Chakra Energetics &amp; A Most Extraordinary Journey of Self-Discovery · Cape Town · elizareconnection.co.za/books/</div>
+              </div>
+            </div>
+            <div class="ig-grid">${tiles}</div>
+          </div>`;
+        root.querySelectorAll('.ig-tile').forEach((el) => {
+          el.addEventListener('click', () => openModal(items[Number(el.dataset.idx)]));
+        });
+        return;
+      }
+
+      const cards = items.map((w, idx) => {
+        const r = getReview(w.week);
+        const mediaBlock = w.media.type === 'video'
+          ? `<video controls preload="none" poster="${esc(w.media.poster)}" src="${esc(w.media.mp4)}"></video>`
+          : `<img id="cimg-${idx}" loading="lazy" src="${esc(w.media.s1)}" alt="${esc(w.week)}" />
+             <div class="slide-toggle">
+               <button class="slide-btn on" data-cidx="${idx}" data-s="1">Slide 1</button>
+               <button class="slide-btn" data-cidx="${idx}" data-s="2">Slide 2</button>
+             </div>`;
+        return `
+          <article class="card st-${esc(r.status)}">
+            <div class="card-media">${mediaBlock}</div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="wk-tag">${esc(w.week)} · ${esc(w.date)}</span>
+                <span class="kind-pill ${esc(w.media.kind)}">${esc(w.media.badge)}</span>
+              </div>
+              <h3 class="card-title">${esc(w.pillar)}</h3>
+              <div class="card-ref">${esc(w.book)} · ${esc(w.ref)}</div>
+              ${renderReviewControlsHtml(w, 'card')}
+              <div class="card-actions">
+                <button class="copy-btn" data-copy="${idx}">Copy Caption</button>
+                <a class="open-btn" target="_blank" href="${esc(w.media.type === 'video' ? w.media.mp4 : w.media.s1)}">Open File</a>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      root.innerHTML = `<div class="cards-grid">${cards}</div>`;
+
+      root.querySelectorAll('.slide-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.cidx);
+          const item = items[i];
+          document.getElementById(`cimg-${i}`).src = btn.dataset.s === '1' ? item.media.s1 : item.media.s2;
+          btn.parentElement.querySelectorAll('.slide-btn').forEach((b) => b.classList.remove('on'));
+          btn.classList.add('on');
+        });
+      });
+      root.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn, getCaption(items[Number(btn.dataset.copy)])));
+      });
+      bindReviewHandlers(root);
+    }
+
+    document.querySelectorAll('#qFilters .btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeQ = b.dataset.q;
+        document.querySelectorAll('#qFilters .btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        render();
+      });
+    });
+    document.querySelectorAll('#kFilters .btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeK = b.dataset.k;
+        document.querySelectorAll('#kFilters .btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        render();
+      });
+    });
+    document.querySelectorAll('#sFilters .btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeS = b.dataset.s;
+        document.querySelectorAll('#sFilters .btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        render();
+      });
+    });
+    document.getElementById('btnGridView').onclick = () => {
+      viewMode = 'grid';
+      document.getElementById('btnGridView').classList.add('view-active');
+      document.getElementById('btnCardView').classList.remove('view-active');
+      render();
+    };
+    document.getElementById('btnCardView').onclick = () => {
+      viewMode = 'cards';
+      document.getElementById('btnCardView').classList.add('view-active');
+      document.getElementById('btnGridView').classList.remove('view-active');
+      render();
+    };
+    document.getElementById('syncRefreshBtn').onclick = () => loadReviews(false);
+
+    loadReviews(true);
+  </script>
+</body>
+</html>
